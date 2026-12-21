@@ -43,14 +43,15 @@ const scenes = {
                         .023 * sin(time * 1.7 + p.x * 14.0) + .007 * sin(p.x * 35.0 - time));
     vec3 color = art(uv + current * liquid);
 
-    // Distort the rising plume, not the rim or shoulders of the flask.
+    // Taper the sampling offsets near the lip so the plume can't pull glass into nearby pixels.
+    float drift = smoothstep(.028, .08, abs(uv.y - .265));
     float width = .044 + .19 * (1.0 - smoothstep(.02, .25, uv.y)) + .11 * smoothstep(.4, .57, uv.y);
     float vapor = (1.0 - smoothstep(width * .64, width, abs(p.x))) * (1.0 - smoothstep(.45, .61, uv.y));
     float curl = sin(uv.y * 23.0 + time * 1.8) * (.011 + .05 * (1.0 - smoothstep(.0, .28, uv.y)));
-    vec3 plume = flow(uv + vec2(curl, 0), vec2(.006, .063), time * .55);
+    vec3 plume = flow(uv + vec2(curl * drift, 0), vec2(.006, .063) * drift, time * .55);
     color = mix(color, plume, vapor);
     float bubbles = sparks(uv + vec2(.008 * sin(uv.y * 31.0 + time), time * .089), 18.0);
-    color += (inside + vapor) * bubbles * vec3(1.0, .8, .48);
+    color += (inside + vapor * drift) * bubbles * vec3(1.0, .8, .48);
     return color;`,
 };
 
