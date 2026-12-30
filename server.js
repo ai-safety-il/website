@@ -1,8 +1,6 @@
-import { createHash } from 'node:crypto';
-import { createReadStream, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 const types = {
@@ -35,54 +33,19 @@ function serveFile(request, response, path) {
   stream.on('error', () => response.destroy()).pipe(response);
 }
 
-async function sign(request, response, insert) {
-  response.setHeader('Cache-Control', 'no-store');
-  if (request.method !== 'POST') return response.writeHead(405, { Allow: 'POST' }).end();
-  if (request.headers['content-type']?.split(';')[0] !== 'application/json') {
-    return response.writeHead(415).end();
-  }
-  let body = '';
-  request.setEncoding('utf8');
-  for await (const chunk of request) {
-    body += chunk;
-    if (body.length > 2048) return response.writeHead(413).end();
-  }
-
-  let data;
-  try {
-    data = JSON.parse(body);
-  } catch {
-    return response.writeHead(400).end();
-  }
-  const name = typeof data?.name === 'string' ? data.name.trim() : '';
-  const email = typeof data?.email === 'string' ? data.email.trim().toLowerCase() : '';
-  if (name.length < 2 || name.length > 100 || !/\p{L}/u.test(name) || /\p{Cc}/u.test(name) ||
-      email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email)) {
-    return response.writeHead(422).end();
-  }
-  // Never disclose whether an address has already signed, or replace its original name.
-  insert.run(name, createHash('sha256').update(email).digest('hex'));
-  response.writeHead(204).end();
-}
-
-export function createSite(db, siteUrl = process.env.SITE_URL) {
+export function createSite(siteUrl = process.env.SITE_URL) {
   // Social crawlers need an absolute preview URL. Do not derive it from a request header.
   const origin = siteUrl ? new URL(siteUrl).origin : '';
   const page = readFileSync(new URL('./public/index.html', import.meta.url), 'utf8')
     .replace('/assets/share.jpg', `${origin}/assets/share.jpg`);
-  db.exec(`CREATE TABLE IF NOT EXISTS signatures (
-    name TEXT NOT NULL, email_hash TEXT PRIMARY KEY, signed_at TEXT DEFAULT CURRENT_TIMESTAMP
-  ) STRICT`);
-  const insert = db.prepare('INSERT INTO signatures (name, email_hash) VALUES (?, ?) ON CONFLICT DO NOTHING');
 
-  return createServer(async (request, response) => {
+  return createServer((request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Referrer-Policy', 'no-referrer');
-    response.setHeader('Content-Security-Policy', "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'");
+    response.setHeader('Content-Security-Policy', "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'");
     const path = request.url.split('?')[0];
     try {
-      if (path === '/api/signatures') return await sign(request, response, insert);
-      if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405).end();
+      if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405, { Allow: 'GET, HEAD' }).end();
       if (path === '/' || path === '/index.html') {
         return response.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-cache' }).end(page);
       }
@@ -95,9 +58,6 @@ export function createSite(db, siteUrl = process.env.SITE_URL) {
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
-  const folder = new URL('./data/', import.meta.url);
-  mkdirSync(folder, { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(fileURLToPath(new URL('signatures.sqlite', folder)));
   const port = Number(process.env.PORT || 3000);
-  createSite(db).listen(port, () => console.log(`http://localhost:${port}`));
+  createSite().listen(port, () => console.log(`http://localhost:${port}`));
 }

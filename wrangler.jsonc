@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-safety-israel",
+
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "node build.js", "watch_dir": "public" },
+  "assets": { "directory": "./dist" }
+}

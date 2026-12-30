@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070707">
-  <title>המרכז הישראלי לבטיחות בינה מלאכותית — עוצרים את פיתוח בינת־העל</title>
-  <meta name="description" content="מהי בינת־על, מדוע מומחים מזהירים מפני סכנת הכחדה, ואיך אפשר לפעול בישראל? הצטרפו לקריאה לממשלת ישראל לעצור את פיתוח בינת־העל.">
+  <meta name="theme-color" content="#f5f9ff">
+  <title>המרכז הישראלי לבטיחות בינה מלאכותית — מדינת ישראל חייבת למנוע אובדן שליטה על בינה מלאכותית</title>
+  <meta name="description" content="המרכז הישראלי לבטיחות בינה מלאכותית (ICAIS) הוא עמותה א־פוליטית ששמה לה למטרה למנוע אובדן שליטה על בינה מלאכותית.">
   <meta property="og:locale" content="he_IL">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="המרכז הישראלי לבטיחות בינה מלאכותית — עוצרים את פיתוח בינת־העל">
-  <meta property="og:description" content="הצטרפו לקריאה לממשלת ישראל למנוע פיתוח של בינת־על בישראל ובעולם.">
+  <meta property="og:title" content="המרכז הישראלי לבטיחות בינה מלאכותית — מדינת ישראל חייבת למנוע אובדן שליטה על בינה מלאכותית">
+  <meta property="og:description" content="על פי מומחים בתחום, אין היום דרך להבטיח שבינה מלאכותית תפעל בהתאם לרצונות ולערכים אנושיים.">
   <meta property="og:image" content="/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="דמות אדם מול פנים עצומות מחלקיקים. בינה מלאכותית סוררת עלולה להרוג את כולנו.">
+  <meta property="og:image:alt" content="כדור הארץ מוקף במסלולים כחולים לצד הכותרת: מדינת ישראל חייבת למנוע אובדן שליטה על בינה מלאכותית.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/heebo.woff2" crossorigin>
@@ -23,140 +23,117 @@
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M20 20 5 5m0 14V5h14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-1.1.9-1.6 1.9-1L20 11c.8.5.8 1.5 0 2L7.9 20.2c-1 .6-1.9.1-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
   <a class="skip" href="#main">דילוג לתוכן</a>
   <header class="masthead">
     <div class="wrap bar">
-      <a href="#top" class="brand" aria-label="המרכז הישראלי לבטיחות בינה מלאכותית — חזרה לראש העמוד">
-        <img src="assets/mark.svg" width="46" height="46" alt="">
+      <a href="#top" class="brand" title="חזרה לראש העמוד">
+        <img src="assets/mark.svg" width="52" height="52" alt="">
         <span><strong>המרכז הישראלי</strong> לבטיחות בינה מלאכותית</span>
       </a>
-      <nav aria-label="ניווט ראשי" id="navigation">
-        <a href="#experts">אזהרת המומחים</a>
-        <a href="#risk">מהי בינת־על?</a>
-        <a href="#join">הצטרפו לקריאה</a>
-      </nav>
-      <div class="tools">
-        <a href="#join" class="pill outline">הצטרפו לקריאה <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-      </div>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="פתיחת תפריט">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.5h20M2 16.5h20"/><use href="#close"/></svg>
       </button>
+      <nav aria-label="ניווט ראשי" id="navigation">
+        <a href="#top" aria-current="location">ראשי</a>
+        <a href="#policy">עמדת המרכז</a>
+        <a href="#challenge">למה עכשיו?</a>
+        <a href="#israel">למה ישראל?</a>
+        <a href="#about">מי אנחנו</a>
+      </nav>
+      <div class="controls" hidden>
+        <button id="sound" type="button" aria-pressed="false" title="צליל רקע">
+          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-state" aria-live="polite">צליל כבוי</span>
+        </button>
+        <button id="motion" type="button" aria-label="השהיית התנועה" title="השהיית התנועה">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/><use href="#play"/></svg>
+        </button>
+        <audio id="score" preload="none" loop src="assets/score.m4a"></audio>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="headline">
-      <div class="landscape" aria-hidden="true">
-        <figure data-scene="portrait">
-          <picture>
-            <source media="(max-width: 700px)" srcset="assets/horizon-small.webp">
-            <img src="assets/horizon.webp" width="2608" height="1920" fetchpriority="high" alt="">
-          </picture>
-        </figure>
-      </div>
       <div class="wrap hero-body">
-        <h1 id="headline">בינה מלאכותית<br>סוררת עלולה<br><em>להרוג את כולנו.</em></h1>
-        <p>מאות חוקרים ומדענים, ובהם ראשי מעבדות הבינה המלאכותית המובילות בעולם, מזהירים מפני סכנת הכחדה.</p>
-        <a class="pill primary" href="#join">הצטרפו לקריאה <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="wrap hero-foot">
-        <a class="scroll" href="#experts"><svg aria-hidden="true"><use href="#arrow"/></svg>גללו להמשך</a>
-        <div class="controls">
-          <button id="sound" type="button" aria-pressed="false" aria-labelledby="sound-state" title="צלילי רקע">
-            <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="sound-state" id="sound-state">צליל כבוי</span>
-          </button>
-          <button id="motion" type="button" aria-label="השהיית התנועה" title="השהיית התנועה">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
-          </button>
+        <div class="intro">
+          <p class="kicker">בינה מלאכותית וביטחון לאומי</p>
+          <h1 id="headline">מדינת ישראל חייבת <em>למנוע אובדן שליטה</em> על בינה מלאכותית</h1>
+          <p>על פי מומחים בתחום, אין היום דרך להבטיח שבינה מלאכותית תפעל בהתאם לרצונות ולערכים אנושיים.</p>
         </div>
-        <audio id="score" preload="none" loop src="assets/score.m4a"></audio>
+        <div class="planet" aria-hidden="true">
+          <figure data-scene="earth"><img src="assets/earth.webp" width="1200" height="1200" fetchpriority="high" alt=""></figure>
+          <img class="orbit" src="assets/orbit.webp" width="2000" height="1600" fetchpriority="high" alt="">
+        </div>
       </div>
+      <a class="scroll" href="#policy"><svg aria-hidden="true"><use href="#arrow"/></svg>גלילה להמשך</a>
     </section>
 
-    <section id="experts" class="chapter experts" aria-labelledby="experts-heading">
-      <div class="wrap">
-        <h2 id="experts-heading" class="kicker">אזהרת המומחים</h2>
-        <blockquote cite="https://safe.ai/work/statement-on-ai-extinction-risk">״צמצום <em>סכנת ההכחדה</em> כתוצאה מבינה מלאכותית צריך להיות בעדיפות עולמית, לצד סיכונים אחרים לחברה כולה כמו מגפות ומלחמה גרעינית.״</blockquote>
-        <a class="text-link" href="https://safe.ai/work/statement-on-ai-extinction-risk" target="_blank" rel="noopener">להצהרה המקורית ולרשימת החותמים <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-        <p class="signatories">בין מאות החותמים על ההצהרה ב־<bdi>2023</bdi> היו גם ראשי המעבדות והמייסדים שמאחורי הכלים המוכרים לנו:</p>
-        <ul class="experts-list">
-          <li><b dir="ltr"><img src="assets/openai.svg" alt="">ChatGPT</b><span>סם אלטמן</span>מנכ״ל <bdi>OpenAI</bdi></li>
-          <li><b dir="ltr"><img src="assets/claude.svg" alt="">Claude</b><span>דריו אמודיי</span>מנכ״ל <bdi>Anthropic</bdi></li>
-          <li><b dir="ltr"><img src="assets/gemini.svg" alt="">Gemini</b><span>דמיס הסביס</span>מנכ״ל <bdi>Google DeepMind</bdi></li>
-          <li><b dir="ltr"><img src="assets/grok.svg" alt="">Grok</b><span>איגור בבושקין</span>ממייסדי <bdi>xAI</bdi></li>
-        </ul>
-      </div>
+    <section id="policy" class="chapter wrap policy" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">עמדת המרכז</h2>
+      <ol>
+        <li><p><strong>להכיר</strong> באובדן שליטה על בינה מלאכותית כאיום חמור על הביטחון הלאומי.</p></li>
+        <li><p><strong>לאסור</strong> על פי חוק פיתוח בינת־על מלאכותית בישראל.</p></li>
+        <li><p><strong>לפעול</strong> עם מדינות נוספות להסכם בינלאומי עם פיקוח, שיאסור פיתוח בינת־על מלאכותית.</p></li>
+      </ol>
     </section>
 
-    <section class="story wrap" id="risk" aria-label="הסכנה שבבינת־על">
-      <article>
-        <figure data-scene="core" aria-hidden="true">
-          <img src="assets/core.webp" alt="" width="1400" height="1400" loading="lazy">
+    <section id="challenge" class="chapter" aria-labelledby="challenge-heading">
+      <div class="wrap story">
+        <figure class="processor" aria-hidden="true">
+          <img src="assets/processor.webp" width="1400" height="1120" loading="lazy" alt="">
         </figure>
         <div>
-          <h2>מהי <em>בינת־על?</em></h2>
-          <p>דמיינו מערכת שיכולה לגלות תגליות מדעיות, לכתוב תוכנה ולשכנע אנשים טוב יותר מכל אחד מאיתנו.</p>
-          <p>בינת־על מלאכותית (<bdi>ASI</bdi>) היא מערכת עתידית שתעלה על בני האדם כמעט בכל משימה שכלית. אם היא תפעל להשגת מטרה שמתנגשת עם מה שחשוב לנו, ייתכן שכבר לא נוכל לעצור אותה.</p>
+          <h2 id="challenge-heading">למה עכשיו?</h2>
+          <p><strong>בינת־על מלאכותית</strong> (<bdi lang="en">AI Superintelligence</bdi>) היא מערכת שמתעלה על בני אדם בכל תחום אפשרי, מסוגלת לעקוף או לנטרל את שליטתנו בה ולפעול באופן אוטונומי.</p>
+          <p>בינת־על שאינה מיושרת עם רצונות או ערכים אנושיים מהווה סכנה חמורה. עם זאת, חברות הבינה המלאכותית נמצאות במרוץ לפיתוח בינת־על.</p>
+          <details open>
+            <summary>המומחים עצמם מזהירים מהכחדה</summary>
+            <p>ראשי חברות הבינה המלאכותית הגדולות, בהן <bdi>OpenAI</bdi>, <bdi>Anthropic</bdi> ו־<bdi>Google DeepMind</bdi>, וזוכי פרס נובל בתחומים רלוונטיים <a href="https://safe.ai/work/statement-on-ai-extinction-risk">חתמו ב־<bdi>2023</bdi> על הצהרה</a> שלפיה צמצום סכנת ההכחדה מבינה מלאכותית צריך להיות בעדיפות עולמית, בדומה להתמודדות עם מגפות ומלחמה גרעינית.</p>
+          </details>
+          <details>
+            <summary>אובדן שליטה כבר התרחש וממשיך להתרחש</summary>
+            <p>ביולי <bdi>2026</bdi> מאות <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">סוכני בינה מלאכותית של <bdi>OpenAI</bdi></a> פרצו לשרתים של חברה אחרת כדי להצליח במבחן, בלי שאיש הורה להם לעשות זאת. תקריות דומות מדווחות מעת לעת על ידי חברות הבינה המלאכותית.</p>
+            <p>הנזק עד כה היה קטן יחסית והמודלים עודם מוגבלים ביכולותיהם, אך קיבלנו <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">הצצה לתרחיש שבו טכנולוגיה עוצמתית עוקפת שליטה אנושית</a> ופועלת בניגוד להנחיות.</p>
+          </details>
+          <details>
+            <summary>הסכנות מצטברות</summary>
+            <p>לפי חברות הבינה המלאכותית וחוקרים בתחום, אותן יכולות עלולות לאפשר פיתוח נשק ביולוגי, להעצים מתקפות סייבר ולרכז כוח בידי מעטים.</p>
+          </details>
         </div>
-      </article>
-      <article>
-        <figure data-scene="alchemy" aria-hidden="true">
-          <img src="assets/alchemy.webp" alt="" width="1400" height="1400" loading="lazy">
-        </figure>
-        <div>
-          <h2>אנחנו עדיין<br>בשלב <em>האלכימיה.</em></h2>
-          <p>לפני מאות שנים, אלכימאים ערבבו חומרים וראו מה קורה. הם ידעו להפיק תוצאות מרשימות עוד לפני שידעו מהי מולקולה.</p>
-          <p>בתוכנה רגילה אנחנו כותבים את הכללים. את המודלים שמניעים סוכני בינה מלאכותית אנחנו במובן מסוים <strong>מגדלים</strong>: מאמנים אותם על דוגמאות ומשוב.</p>
-          <p>אנחנו יודעים איך לאמן מודלים רבי־עוצמה, אבל עדיין לא מבינים עד הסוף איך הם מקבלים החלטות.</p>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <section id="join" class="chapter join" aria-labelledby="join-heading">
-      <div class="wrap">
+    <section id="israel" class="chapter israel" aria-labelledby="israel-heading">
+      <div class="wrap story">
         <div>
-          <h2 id="join-heading">הצטרפו <em>לקריאה.</em></h2>
-          <p id="appeal">אנחנו קוראים לממשלת ישראל למנוע פיתוח של בינת־על בתחומה, ולעשות כל שביכולתה כדי למנוע את פיתוחה ברחבי העולם.</p>
+          <h2 id="israel-heading">למה ישראל?</h2>
+          <p><strong>העולם זז בכיוון הזה.</strong> הצעות חוק לאיסור על פיתוח בינת־על הוגשו ב־<bdi>2026</bdi> <a href="https://bills.parliament.uk/bills/4288">בבריטניה</a> ו<a href="https://www.govinfo.gov/content/pkg/BILLS-119s5493is/html/BILLS-119s5493is.htm">בארצות הברית</a>.</p>
+          <p><strong>ישראל יכולה להשפיע.</strong> ישראל היא מרכז הפיתוח הגדול ביותר של אנבידיה מחוץ לארצות הברית, מובילה עולמית בסייבר וקרובה לוושינגטון.</p>
+          <p><strong>ישראל היא אחת ממעצמות הביניים.</strong> קואליציה של מעצמות ביניים יכולה להשפיע על ההחלטות המתקבלות בארה״ב ובסין.</p>
         </div>
-        <form action="/api/signatures" method="post" aria-labelledby="join-heading" aria-describedby="appeal">
-          <label for="name">שם מלא</label>
-          <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" dir="auto">
-          <label for="email">כתובת דוא״ל</label>
-          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254">
-          <p class="fine">השם יצורף לפנייה לממשלה. כדי למנוע חתימות כפולות נשמור קוד חד־כיווני במקום כתובת הדוא״ל.</p>
-          <button type="submit" class="pill primary">הוסיפו את החתימה שלי <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p role="alert" id="error"></p>
-        </form>
-        <div class="thanks" hidden tabindex="-1">
-          <h3>תודה על החתימה.</h3>
-          <p>שתפו את הקריאה כדי שעוד אנשים יוכלו להצטרף.</p>
-          <button type="button" class="pill outline" id="share">העתקת קישור לקריאה</button>
-          <p role="status"></p>
-        </div>
+        <figure data-scene="flag" aria-hidden="true"><img src="assets/flag.webp" width="1400" height="1120" loading="lazy" alt=""></figure>
+      </div>
+    </section>
+
+
+    <section id="about" class="chapter about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <img src="assets/mark.svg" width="76" height="76" alt="">
+        <h2 id="about-heading">מי אנחנו</h2>
+        <p>המרכז הישראלי לבטיחות בינה מלאכותית (<bdi>ICAIS</bdi>) הוא עמותה א־פוליטית ששמה לה למטרה למנוע אובדן שליטה על בינה מלאכותית. המרכז מורכב מאנשי טכנולוגיה, רוח וממשל.</p>
+        <p>אנו חלק מתנועה עולמית הולכת וגדלה של אזרחים ואנשי טכנולוגיה, רוח וממשל, שמודאגים מעתיד האנושות לנוכח התפתחות הטכנולוגיה בקצב מהיר מיכולתנו להתמודד עם השלכותיה.</p>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="#top" class="brand">
-      <img src="assets/mark.svg" width="42" height="42" alt="">
-      <span><strong>המרכז הישראלי</strong> לבטיחות בינה מלאכותית</span>
-    </a>
-    <button type="button" aria-haspopup="dialog" aria-controls="credits">על המרכז וקרדיטים</button>
+    <a href="#top" class="brand"><img src="assets/mark.svg" width="46" height="46" alt=""><span><strong>המרכז הישראלי</strong> לבטיחות בינה מלאכותית</span></a>
+    <div class="credits">גופן: <a href="assets/OFL.txt" lang="en">Heebo</a> · נתוני מפה: <a href="https://www.naturalearthdata.com/" lang="en">Natural Earth</a></div>
     <a class="up" href="#top">חזרה למעלה <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
-
-  <dialog id="credits" aria-labelledby="about-heading">
-    <button class="circle dismiss" type="button" aria-label="סגירה"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <h2 id="about-heading">המרכז הישראלי לבטיחות בינה מלאכותית</h2>
-    <p>אנחנו פועלים להעלאת המודעות לסיכוני בינת־על ולקידום פעולה ממשלתית למניעת פיתוחה. הקריאה לממשלת ישראל היא יוזמה שלנו, נפרדת מהצהרת המומחים הבינלאומית.</p>
-    <p>אנחנו שומרים את השם, מועד החתימה וקוד חד־כיווני של כתובת הדוא״ל לזיהוי חתימות כפולות. החתימות אינן מוצגות באתר.</p>
-    <p class="fine">איור הפנים מבוסס על עיבוד לחלקיקים של <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith">Infinite, 3D Head Scan</a> מאת <bdi>Lee Perry-Smith</bdi>, ברישיון <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. גופן: <a href="assets/OFL.txt">Heebo</a>. סמלי המוצרים: <a href="assets/lobe-icons-LICENSE.txt">Lobe Icons</a>.</p>
-  </dialog>
 </body>
 </html>
