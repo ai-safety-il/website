@@ -6,11 +6,10 @@
     "node": ">=22.19"
   },
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
+    "dev": "wrangler dev --local --port 3000",
+    "start": "npm run dev",
     "test": "node --test",
     "build": "node build.js",
-    "dev:cloudflare": "wrangler dev --local",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

@@ -1,10 +1,11 @@
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
 rmSync('dist', { recursive: true, force: true });
-// Publish only the site, not the editorial drafts alongside it.
-for (const file of ['assets', '_headers', 'index.html', 'style.css', 'site.js', 'illustrations.js', 'scenes.js']) {
-  cpSync(`public/${file}`, `dist/${file}`, { recursive: true });
+// Only ship the site, never drafts, source fonts, or project tooling.
+for (const file of ['index.html', 'style.css', '_headers', 'assets', 'scripts']) {
+  cpSync(join(import.meta.dirname, file), join('dist', file), { recursive: true });
 }
 if (origin) {
   const html = readFileSync('dist/index.html', 'utf8');

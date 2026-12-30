@@ -18,8 +18,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 
   <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
-  <script type="module" src="illustrations.js"></script>
+  <script defer src="scripts/site.js"></script>
+  <script type="module" src="scripts/illustrations.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,16 +44,9 @@
         <a href="#israel">למה ישראל?</a>
         <a href="#about">מי אנחנו</a>
       </nav>
-      <div class="controls" hidden>
-        <button id="sound" type="button" aria-pressed="false" title="צליל רקע">
-          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="sound-state" aria-live="polite">צליל כבוי</span>
-        </button>
-        <button id="motion" type="button" aria-label="השהיית התנועה" title="השהיית התנועה">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/><use href="#play"/></svg>
-        </button>
-        <audio id="score" preload="none" loop src="assets/score.m4a"></audio>
-      </div>
+      <button id="motion" type="button" aria-label="השהיית התנועה" title="השהיית התנועה" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/><use href="#play"/></svg>
+      </button>
     </div>
   </header>
 
@@ -133,10 +126,7 @@
   </main>
   <footer class="wrap">
     <a href="#top" class="brand"><img src="assets/mark.svg" width="46" height="46" alt=""><span><strong>המרכז הישראלי</strong> לבטיחות בינה מלאכותית</span></a>
-    <div class="credits">
-      <div>גופנים: אופק ו־<a href="assets/OFL.txt" lang="en">Heebo</a> · נתוני מפה: <a href="https://www.naturalearthdata.com/" lang="en">Natural Earth</a></div>
 
-    </div>
     <a class="up" href="#top">חזרה למעלה <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>

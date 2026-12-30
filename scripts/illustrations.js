@@ -190,4 +190,4 @@ motion.addEventListener('click', () => setPaused(!paused));
 reduced.addEventListener('change', () => setPaused(reduced.matches));
 document.addEventListener('visibilitychange', schedule);
 setPaused(paused);
-document.querySelector('.controls').hidden = false;
+motion.hidden = false;

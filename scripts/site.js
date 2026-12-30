@@ -36,28 +36,3 @@ document.addEventListener('keydown', event => {
 document.addEventListener('focusin', event => {
   if (header.classList.contains('expanded') && !header.contains(event.target)) toggleMenu(false);
 });
-
-const music = document.querySelector('#score');
-const sound = document.querySelector('#sound');
-const soundState = sound.querySelector('.sound-state');
-let soundEnabled = false;
-
-function syncSound() {
-  sound.setAttribute('aria-pressed', soundEnabled);
-  soundState.textContent = soundEnabled ? 'צליל פעיל' : 'צליל כבוי';
-  if (soundEnabled && !document.hidden) {
-    music.play().catch(error => {
-      if (error.name === 'AbortError') return;
-      soundEnabled = false;
-      sound.setAttribute('aria-pressed', 'false');
-      soundState.textContent = 'הצליל לא זמין';
-    });
-  } else {
-    music.pause();
-  }
-}
-sound.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  syncSound();
-});
-document.addEventListener('visibilitychange', syncSound);
