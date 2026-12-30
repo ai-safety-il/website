@@ -54,6 +54,9 @@ test('Cloudflare publishes the same page and its referenced assets without the w
   const files = readdirSync(dist, { recursive: true });
   for (const file of files.filter(name => /\.(html|css|js)$/.test(name))) {
     const source = readFileSync(join(dist, file), 'utf8');
+    for (const [, script] of source.matchAll(/(?:src="|from '\.\/)([\w.-]+\.js)["']/g)) {
+      assert.ok(files.includes(script), `${file} references missing script: ${script}`);
+    }
     for (const [, asset] of source.matchAll(/\bassets\/([\w.-]+)/g)) {
       assert.ok(files.includes(join('assets', asset)), `${file} references missing asset: ${asset}`);
     }
