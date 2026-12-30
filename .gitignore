@@ -6,3 +6,4 @@ dist/
 screenshots/
 .dev.vars*
 .env*
+.design/

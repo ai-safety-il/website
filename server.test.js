@@ -37,7 +37,7 @@ test('the site is read-only and does not expose signatures or editorial drafts',
   assert.equal(submission.headers.get('allow'), 'GET, HEAD');
 });
 
-test('Cloudflare publishes the same page without the working papers', async t => {
+test('Cloudflare publishes the same page and its referenced assets without the working papers', async t => {
   const cwd = mkdtempSync(join(tmpdir(), 'ai-safety-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   cpSync(new URL('./public', import.meta.url), join(cwd, 'public'), { recursive: true });
@@ -52,7 +52,12 @@ test('Cloudflare publishes the same page without the working papers', async t =>
   const url = await start(t);
   assert.equal(readFileSync(join(dist, 'index.html'), 'utf8'), await (await fetch(url)).text());
   const files = readdirSync(dist, { recursive: true });
-  assert.ok(files.includes(join('assets', 'share.jpg')));
+  for (const file of files.filter(name => /\.(html|css|js)$/.test(name))) {
+    const source = readFileSync(join(dist, file), 'utf8');
+    for (const [, asset] of source.matchAll(/\bassets\/([\w.-]+)/g)) {
+      assert.ok(files.includes(join('assets', asset)), `${file} references missing asset: ${asset}`);
+    }
+  }
   assert.deepEqual(files.filter(file => /\.(pdf|md|sqlite)$/i.test(file)), []);
 });
 
