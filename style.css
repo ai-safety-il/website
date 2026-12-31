@@ -64,8 +64,6 @@ h1, h2, .brand strong { font-family: 'ICAIS Ofek', Heebo, Arial, sans-serif; fon
 h1, h2 { line-height: 1.2; text-wrap: balance; }
 h2 { font-size: clamp(2.5rem, 4.1vw, 4.75rem); }
 p strong { color: var(--text); }
-.kicker { color: var(--link); font-weight: 600; font-size: clamp(1rem, 1.18vw, 1.35rem); display: flex; gap: .8em; align-items: center; margin-block-end: 1.15em; }
-.kicker::before { content: ''; width: 2.65em; height: 2px; background: var(--accent); }
 
 /* Masthead */
 .masthead { position: fixed; inset: 0 0 auto; z-index: 3; transition: background-color .2s var(--ease); }
@@ -97,7 +95,6 @@ nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 .27r
 
 .hero-body { position: relative; grid-row: 2; display: grid; align-items: center; grid-template-columns: 48% 52%; }
 .intro { padding-block: 2rem; z-index: 1; }
-.intro .kicker { margin-block-end: 1.35em; }
 h1 { font-size: min(4.78vw, 5.15rem); line-height: 1.14; }
 h1 em { display: block; }
 .intro > p:last-child { margin-block-start: 1.3em; font-size: clamp(1.2rem, 1.58vw, 1.8rem); line-height: 1.55; max-inline-size: 22.5em; }
@@ -234,9 +231,6 @@ footer .brand { font-size: .9rem; }
   .hero { grid-template-rows: var(--header) 1fr auto; min-block-size: 100svh; background: radial-gradient(ellipse 85% 43% at 48% 68%, #d9ebff, transparent), var(--bg); }
   .hero-body { display: flex; flex-direction: column; justify-content: center; }
   .intro { text-align: center; padding-block: 1.5rem .25rem; }
-  .kicker { font-size: 1rem; margin-block-end: .8em; }
-  .intro .kicker { justify-content: center; margin-block-end: .85em; }
-  .intro .kicker::before, .intro .kicker::after { content: ''; flex: 1; max-width: 2.65em; height: 2px; background: var(--accent); }
   h1 { font-size: min(10.4vw, 4.1rem); }
   .intro > p:last-child { font-size: clamp(1.05rem, 3.55vw, 1.32rem); margin: 1em auto 0; max-inline-size: 24em; }
   .globe { position: relative; left: auto; translate: -4% 0; width: min(145%, 60svh); flex: none; }
@@ -271,7 +265,6 @@ footer .brand { font-size: .9rem; }
 @media (max-width: 35rem) and (max-height: 47rem) {
   :root { --header: 4rem; }
   .intro { padding-block-start: .75rem; }
-  .intro .kicker { margin-block-end: .5em; }
   .intro > p:last-child { margin-block-start: .8em; font-size: 1rem; }
   .globe { width: min(145%, 56svh); }
   .scroll { padding-block-end: .6rem; }
