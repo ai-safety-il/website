@@ -52,8 +52,9 @@ const globe = `
     p += (seed.yz-.5)*(.006 + spread*(.38 + 2.*t));
     float a = smoothstep(.07,.32,t) * (1. - smoothstep(.72,.97,t));
     a *= (1. - smoothstep(.98,1.27,abs(p.y))) * (.36 + .47*seed.x);
-    int code = seed.x > .946 ? 1 + id%4 : 0;
-    float size = code > 0 ? .028+.028*seed.z : .0034 + .003*seed.z + .008*spread;
+    int code = seed.x > .972 ? 1 + id%4 : 0;
+    float size = code > 0 ? .017+.015*seed.z : .0034 + .003*seed.z + .008*spread;
+    if (code > 0) a *= .48;
     plot(p + center, size, mix(blue, ice, .46+.38*sin(strand*7.)), a, code);
   }
 
@@ -145,8 +146,9 @@ const orb = `
     p += (random(float(id)).xy-.5)*spread*2.;
     float a = smoothstep(.0,.36,t) * (1. - smoothstep(.52,1.,t));
     a *= 1. - smoothstep(1.25,1.72,max(p.x,p.y));
-    int code = seed.y > .93 ? 1 + id%4 : 0;
-    float size = code > 0 ? .035+.035*seed.z : .004+.012*seed.z;
+    int code = seed.y > .955 ? 1 + id%4 : 0;
+    float size = code > 0 ? .023+.021*seed.z : .004+.012*seed.z;
+    if (code > 0) a *= .6;
     plot(p, size, mix(azure, frost, seed.z), a, code);
   }
 
