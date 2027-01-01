@@ -164,7 +164,7 @@ const skyCount = 2550;
 const buildingEnd = 56000 + 128 + 72 * 50;
 const knesset = `
   vec2 project(vec3 p) {
-    p.xz = rotate(-.43 + .055*sin(.425*time) + .23*pointer.x) * p.xz;
+    p.xz = rotate(-.43 + .016*sin(.425*time) + .23*pointer.x) * p.xz;
     p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
     return .94*p.xy/(1. - .17*p.z) + vec2(.04,.055);
   }
@@ -277,17 +277,24 @@ const knesset = `
     }
 
     vec2 q = project(p);
+    float opacity = 1.;
+    // Loose grains lift from the surface and fade downwind. Stagger their
+    // return at rest so the silhouette holds without a visible reset.
     if (id < 56000) {
-      // A gust bends the point grid slightly. A few particles stray further
-      // and return to their own positions as the gust moves on.
-      float phase = 4.*q.x + 3.*q.y + 1.7*time;
-      float gust = .5 + .5*sin(phase + sin(7.*q.y + .85*time));
-      float loose = pow(seed.x, 55.)*(.025 + .19*gust);
-      q += vec2(.008*cos(phase),.011*sin(phase));
-      q += loose*vec2(seed.y-1.05,seed.z-.38);
-      size *= 1. + loose;
+      bool ledge = p.y > .31 || p.y < -.61;
+      if (seed.x < (ledge ? .065 : .025)) {
+        float cycle = fract(seed.y + time*.425/TAU);
+        float t = max(0., (cycle - .57)/.43);
+        float lift = seed.z*seed.z;
+        float travel = t*(.6 + .4*t);
+        q.x -= (.13 + .42*lift)*travel;
+        // Heavier grains skip low along the ledges. Finer dust lifts away.
+        float hop = fract(t*3.);
+        q.y += mix(.055*hop*(1.-hop)*(1.-t), .38*t*(1.-t), lift);
+        opacity = smoothstep(0., .06, cycle)*(1.-smoothstep(.18, .93, t));
+      }
     }
-    plot(q, size*(.83+.32*seed.z), ink, 1., 0);
+    plot(q, size*(.83+.32*seed.z), ink, opacity, 0);
   }`;
 
 export const scenes = {
