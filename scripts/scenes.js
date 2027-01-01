@@ -160,13 +160,52 @@ const orb = `
     else escape(id - ${coreEnd}, random(float(id)));
   }`;
 
+const skyCount = 2550;
+const buildingEnd = 56000 + 128 + 72 * 50;
 const knesset = `
+  vec2 project(vec3 p) {
+    p.xz = rotate(-.43 + .016*sin(.425*time) + .23*pointer.x) * p.xz;
+    p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
+    return .94*p.xy/(1. - .17*p.z) + vec2(.04,.055);
+  }
+
+  // The flag and the air both travel right to left. Each depth wraps
+  // beyond the frame so an individual speck never pops into view.
+  void wind(int i, vec3 seed, bool nearField) {
+    float speed = nearField ? 3. : 2.;
+    float x = 2.1 - 4.2*fract(seed.x + time*.425*speed/TAU);
+    float phase = 2.1*x + .85*time;
+    float lane = float(i%11)/10. - .5;
+    float y = nearField ? -.58 + .28*x + .27*sin(phase + .55)
+                        : .65 - .13*x + .22*sin(phase + .65*lane);
+    y += .085*sin(3.7*x + .85*time + 2.*lane) + .19*lane;
+    vec2 scatter = random(float(i)+.5).xy-.5;
+    vec2 p = vec2(x,y) + scatter*(.03 + 1.04*pow(seed.y,5.));
+    float a = (1. - smoothstep(1.46,2.04,abs(p.x))) *
+              (1. - smoothstep(1.12,1.48,abs(p.y)));
+    int glyphId = seed.y > .952 ? 1 + i%4 : 0;
+    float size = glyphId > 0 ? .041+.035*seed.z : .005+.011*seed.z;
+    vec3 ink = mix(vec3(.01,.19,.92),vec3(.12,.72,1.),seed.z);
+    if (nearField) {
+      float overStone = (1.-smoothstep(1.33,1.60,abs(p.x))) * smoothstep(-.91,-.64,p.y);
+      ink = mix(ink, vec3(.91,1.,1.), overStone);
+      size *= 1. + .34*overStone;
+      a = mix(a, 1., overStone*.28);
+    }
+    plot(p, size, ink, a*(.31+.51*seed.z), glyphId);
+  }
+
   float triangle(vec2 p) {
     return max(-p.y, abs(p.x)*.866025 + .5*p.y);
   }
 
   void main() {
     int id = gl_VertexID;
+    id -= ${skyCount};
+    if (id < 0 || id >= ${buildingEnd}) {
+      wind(gl_VertexID, random(float(gl_VertexID)), id >= 0);
+      return;
+    }
     vec3 seed = random(float(id));
     vec3 navy = vec3(.01,.06,.46);
     vec3 blue = vec3(.01,.29,.97);
@@ -193,7 +232,7 @@ const knesset = `
       if (v < .68) ink = mix(blue, stone, .32 + .15*seed.x);
       if (edge < .045 && v < .57 && abs(v-.19) > .025) ink = navy;
       if (!side && center < 1.45 && v < .25) ink = navy;
-      if (!side && center < 2. && fract(center) < .37 && v < .68 && v > .06) {
+      if (!side && center > .1 && center < 2. && fract(center) < .37 && v < .68 && v > .06) {
         ink = abs(fract(center)-.2) < .08 ? stone : navy;
       }
       if (edge > .395) {
@@ -237,19 +276,29 @@ const knesset = `
       }
     }
 
-    p.xz = rotate(-.43 + .055*sin(.425*time) + .23*pointer.x) * p.xz;
-    p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
-    p.xy /= 1. - .17*p.z;
-    p.xy = p.xy*.94 + vec2(.04,.025);
-    float drift = smoothstep(.98,1.79,-p.x)*seed.x*seed.x;
-    p.xy += drift*(vec2(-.59,.41*sin(5.*p.y+.85*time)) + seed.yz-.5);
-    float a = 1. - smoothstep(1.66,2.04,abs(p.x));
-    int code = drift > .22 && seed.y > .92 ? 1 + int(4.*seed.z) : 0;
-    plot(p.xy, code > 0 ? .035 : size*(.83+.32*seed.z+.57*drift), ink, a, code);
+    vec2 q = project(p);
+    float opacity = 1.;
+    // Loose grains lift from the surface and fade downwind. Stagger their
+    // return at rest so the silhouette holds without a visible reset.
+    if (id < 56000) {
+      bool ledge = p.y > .31 || p.y < -.61;
+      if (seed.x < (ledge ? .065 : .025)) {
+        float cycle = fract(seed.y + time*.425/TAU);
+        float t = max(0., (cycle - .57)/.43);
+        float lift = seed.z*seed.z;
+        float travel = t*(.6 + .4*t);
+        q.x -= (.13 + .42*lift)*travel;
+        // Heavier grains skip low along the ledges. Finer dust lifts away.
+        float hop = fract(t*3.);
+        q.y += mix(.055*hop*(1.-hop)*(1.-t), .38*t*(1.-t), lift);
+        opacity = smoothstep(0., .06, cycle)*(1.-smoothstep(.18, .93, t));
+      }
+    }
+    plot(q, size*(.83+.32*seed.z), ink, opacity, 0);
   }`;
 
 export const scenes = {
   globe: { source: globe, span: 3.6, count: orbitEnd + 3 + 128, map: 'assets/land.webp' },
   orb: { source: orb, span: 3.48, count: coreEnd + 2100, additive: true },
-  knesset: { source: knesset, span: 4.1, count: 56000 + 128 + 72 * 50 },
+  knesset: { source: knesset, span: 4.1, count: skyCount + buildingEnd + 2000 },
 };
