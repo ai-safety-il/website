@@ -160,8 +160,10 @@ const orb = `
     else escape(id - ${coreEnd}, random(float(id)));
   }`;
 
+const grainsPerVortex = 720;
 const skyCount = 2550;
 const buildingEnd = 56000 + 128 + 72 * 50;
+const dustStart = buildingEnd + 2000;
 const knesset = `
   vec2 project(vec3 p) {
     p.xz = rotate(-.43 + .016*sin(.425*time) + .23*pointer.x) * p.xz;
@@ -192,7 +194,28 @@ const knesset = `
       size *= 1. + .34*overStone;
       a = mix(a, 1., overStone*.28);
     }
-    plot(p, size, ink, a*(.31+.51*seed.z), glyphId);
+    plot(p, size, ink, a*(.17+.28*seed.z), glyphId);
+  }
+
+  // Two staggered vortices rooted on the roof and the bottom step.
+  // The grains spiral upward, spreading out and fading into the wind.
+  void dustDevil(int i, vec3 seed) {
+    bool roof = i < ${grainsPerVortex};
+    float phase = time*.425 + (roof ? 0. : PI);
+    float strength = .5 + .5*cos(phase);
+    vec3 base = roof ? vec3(.94,.39,.8) : vec3(-1.42,-.76,-.71);
+    float h = fract(seed.x + 3.*phase/TAU);
+    float angle = 15.*h - 2.*phase + (seed.y-.5)*1.05;
+    float radius = (.056 + .235*h)*(.79 + .42*seed.z);
+    vec2 p = project(base);
+    p.x -= .065*sin(phase) + .19*h*h;
+    p.x += .042*h*sin(6.*h + phase);
+    p.y += h*(roof ? .69 : .64);
+    p += radius*vec2(cos(angle), .17*sin(angle));
+    p += (random(float(i)).xy-.5)*(.039 + .15*h*h);
+    float a = smoothstep(0.,.09,h)*(1.-smoothstep(.5,1.,h));
+    vec3 ink = mix(vec3(.02,.22,.87), vec3(.13,.65,1.), seed.y);
+    plot(p, .006+.009*seed.z, ink, a*(.11+.61*strength), 0);
   }
 
   float triangle(vec2 p) {
@@ -202,6 +225,10 @@ const knesset = `
   void main() {
     int id = gl_VertexID;
     id -= ${skyCount};
+    if (id >= ${dustStart}) {
+      dustDevil(id - ${dustStart}, random(float(gl_VertexID)));
+      return;
+    }
     if (id < 0 || id >= ${buildingEnd}) {
       wind(gl_VertexID, random(float(gl_VertexID)), id >= 0);
       return;
@@ -300,5 +327,5 @@ const knesset = `
 export const scenes = {
   globe: { source: globe, span: 3.6, count: orbitEnd + 3 + 128, map: 'assets/land.webp' },
   orb: { source: orb, span: 3.48, count: coreEnd + 2100, additive: true },
-  knesset: { source: knesset, span: 4.1, count: skyCount + buildingEnd + 2000 },
+  knesset: { source: knesset, span: 4.1, count: skyCount + dustStart + 2 * grainsPerVortex },
 };
