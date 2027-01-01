@@ -160,8 +160,7 @@ const orb = `
     else escape(id - ${coreEnd}, random(float(id)));
   }`;
 
-const flag = `
-  // An equilateral triangle and its reflection form the two interlocking bands.
+const knesset = `
   float triangle(vec2 p) {
     return max(-p.y, abs(p.x)*.866025 + .5*p.y);
   }
@@ -169,33 +168,88 @@ const flag = `
   void main() {
     int id = gl_VertexID;
     vec3 seed = random(float(id));
-    vec2 uv = vec2(float(id % 288)/287., float(id / 288)/209.)*2.-1.;
-    vec2 cloth = uv * vec2(1.375, 1.);
-    float star = min(abs(triangle(cloth) - .234), abs(triangle(-cloth) - .234));
-    bool dyed = star < .041 || abs(abs(uv.y)-.725) < .094;
-    float phase = uv.x*4.25 + .38*uv.y + .61*time + 3.3;
-    float bend = .44 + .56*smoothstep(.0,.86,length(cloth));
-    float fold = bend*(sin(phase) + .29*sin(phase*1.9-.8*uv.y));
-    vec3 p = vec3(cloth, .25*fold);
-    p.y += .15*fold - .04*uv.x + .045*sin(uv.x*2. - time*.48);
-    p.x += .065*cos(phase)*bend + .055*uv.y;
-    p.xz = rotate(-.14 + .27*pointer.x) * p.xz;
-    p.xy = rotate(-.065) * p.xy;
-    p.xy *= 1. + p.z*.11;
-    float light = .5 + .42*cos(phase) + .14*cos(phase*1.9-.8*uv.y);
-    vec3 ink = mix(vec3(.01,.06,.48), vec3(.04,.44,1.), light);
-    vec3 linen = mix(vec3(.32,.55,.92), vec3(.96,.99,1.), light);
-    float drift = smoothstep(.50,1.06,-uv.x) * seed.x*seed.x;
-    p.xy += drift * (vec2(-.65,.31*sin(phase)) + (seed.yz-.5)*.6);
-    float a = (1. - smoothstep(1.52,1.98,abs(p.x))) * (dyed ? .98 : .64);
-    a *= 1. - smoothstep(1.29, 1.49, abs(p.y));
-    float size = (dyed ? .0097 : .0066) * (.91 + seed.z*.19 + drift);
-    int code = drift > .46 && seed.y > .9 ? 1 + int(4.*seed.z) : 0;
-    plot(p.xy, code > 0 ? .04 : size, dyed ? ink : linen, a, code);
+    vec3 navy = vec3(.01,.06,.46);
+    vec3 blue = vec3(.01,.29,.97);
+    vec3 stone = vec3(.69,.87,1.);
+    vec3 ink = blue;
+    vec3 p;
+    float size = .0105;
+
+    if (id < 48000) {
+      // Unwrap the west and south elevations into adjacent strips.
+      int col = id % 400;
+      bool side = col < 160;
+      float u = side ? float(col)/160. : float(col-160)/239.;
+      float v = float(id/400)/119.;
+      float bay = u * (side ? 8. : 12.);
+      float edge = abs(fract(bay)-.5);
+      float center = abs(bay-6.);
+      float relief = 0.;
+      float y = v - .61;
+
+      // Recessed clerestory, stone panels and narrow windows.
+      ink = mix(blue, navy, .05 + .28*v);
+      if (v > .68 && v < .83 && fract(bay*4.) > .16 && abs(v-.76) > .009) ink = navy;
+      if (v < .68) ink = mix(blue, stone, .32 + .15*seed.x);
+      if (edge < .045 && v < .57 && abs(v-.19) > .025) ink = navy;
+      if (!side && center < 1.45 && v < .25) ink = navy;
+      if (!side && center < 2. && fract(center) < .37 && v < .68 && v > .06) {
+        ink = abs(fract(center)-.2) < .08 ? stone : navy;
+      }
+      if (edge > .395) {
+        relief = .012;
+        ink = fract(bay) < .1 ? blue : stone;
+      }
+      if (v > .84) {
+        relief = .044;
+        ink = v < .91 ? navy : (v > .977 ? blue : stone);
+      }
+      if (!side && center < 1.65 && v > .22 && v < .29) {
+        relief = .09;
+        ink = v < .26 ? navy : stone;
+      }
+      p = side ? vec3(-1.25-relief,y,(u-.5)*(1.7+2.*relief))
+               : vec3((u-.5)*(2.5+2.*relief),y,.85+relief);
+      if (side) ink = mix(ink, navy, .32);
+    } else if (id < 56000) {
+      // Projecting courses of the plinth.
+      int i = id-48000;
+      float stepIndex = floor(float(i/400)/4.);
+      float depth = .025 + .038*stepIndex;
+      float y = -.61 - float(i/400)*.009;
+      int col = i%400;
+      p = col < 160 ? vec3(-1.25-depth,y,(float(col)/160.-.5)*(1.7+2.*depth))
+                    : vec3((float(col-160)/239.-.5)*(2.5+2.*depth),y,.85+depth);
+      ink = (i/400)%4 == 0 ? stone : blue;
+    } else {
+      int i = id-56000;
+      p = vec3(0.,.39,.85);
+      if (i < 128) {
+        p.y += float(i)*.0047;
+      } else {
+        vec2 uv = vec2(float((i-128)%72)/71., float((i-128)/72)/49.);
+        vec2 cloth = (uv-.5)*vec2(1.44,1.);
+        float star = min(abs(triangle(cloth)-.135),abs(triangle(-cloth)-.135));
+        ink = star < .035 || abs(abs(cloth.y)-.36) < .061 ? blue : vec3(.92,.97,1.);
+        float wave = uv.x*6. - 1.7*time;
+        p += vec3(-uv.x*.42,.285+uv.y*.29+.04*uv.x*sin(wave),.07*uv.x*cos(wave));
+        size = .0065;
+      }
+    }
+
+    p.xz = rotate(-.43 + .055*sin(.425*time) + .23*pointer.x) * p.xz;
+    p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
+    p.xy /= 1. - .17*p.z;
+    p.xy = p.xy*.94 + vec2(.04,.025);
+    float drift = smoothstep(.98,1.79,-p.x)*seed.x*seed.x;
+    p.xy += drift*(vec2(-.59,.41*sin(5.*p.y+.85*time)) + seed.yz-.5);
+    float a = 1. - smoothstep(1.66,2.04,abs(p.x));
+    int code = drift > .22 && seed.y > .92 ? 1 + int(4.*seed.z) : 0;
+    plot(p.xy, code > 0 ? .035 : size*(.83+.32*seed.z+.57*drift), ink, a, code);
   }`;
 
 export const scenes = {
   globe: { source: globe, span: 3.6, count: orbitEnd + 3 + 128, map: 'assets/land.webp' },
   orb: { source: orb, span: 3.48, count: coreEnd + 2100, additive: true },
-  flag: { source: flag, span: 4, count: 288 * 210 },
+  knesset: { source: knesset, span: 4.1, count: 56000 + 128 + 72 * 50 },
 };
