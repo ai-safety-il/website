@@ -160,7 +160,57 @@ const orb = `
     else escape(id - ${coreEnd}, random(float(id)));
   }`;
 
+const buildingEnd = 56000 + 128 + 72 * 50;
 const knesset = `
+  const vec3 entrance = vec3(0.,-.50,.86);
+
+  vec2 project(vec3 p) {
+    p.xz = rotate(-.43 + .055*sin(.425*time) + .23*pointer.x) * p.xz;
+    p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
+    return .94*p.xy/(1. - .17*p.z) + vec2(.04,.055);
+  }
+
+  vec2 curve(vec2 a, vec2 b, vec2 c, vec2 d, float t) {
+    float u = 1.-t;
+    return u*u*u*a + 3.*u*t*(u*b + t*c) + t*t*t*d;
+  }
+
+  // One wave crosses the stone and the ribbons with each flash at the door.
+  float pulse(float distanceFromDoor) {
+    return pow(.5 + .5*cos(1.7*time - 5.*distanceFromDoor), 9.);
+  }
+
+  void current(int i, vec3 seed) {
+    vec2 door = project(entrance);
+    vec3 ice = vec3(.08,.78,1.);
+    if (i < 2) {
+      plot(door, i == 0 ? .46 : .16, i == 0 ? ice : vec3(1.), .72 + .28*pulse(0.), -1);
+      return;
+    }
+
+    // Leave the steps in perspective, then turn upward clear of the west face.
+    float t = fract(seed.x + time*.85/TAU);
+    vec2 bend = vec2(-.68,-.97);
+    vec2 p = t < .45
+      ? curve(door, door+vec2(.57,-.39), vec2(.04,-1.13), bend, t/.45)
+      : curve(bend, vec2(-1.95,-.71), vec2(-2.02,.74), vec2(-.44,1.18), (t-.45)/.55);
+    // A tight core splits into seven filaments and a loose halo of glyphs.
+    float strand = float(i%7)/6. - .5;
+    float phase = 13.*t - .85*time + 3.*strand;
+    float width = .04 + .42*t;
+    p += width*strand*vec2(sin(phase),cos(phase));
+    p += (random(float(i)).xy-.5)*width*(.09 + 2.3*pow(seed.y,5.));
+
+    float a = (1.-smoothstep(.79,1.,t))*(1.-smoothstep(1.85,2.04,abs(p.x)));
+    a *= 1.-smoothstep(1.29,1.51,abs(p.y));
+    float light = pulse(TAU*.4*t);
+    int code = seed.y > .94 ? 1 + i%4 : 0;
+    float size = code > 0 ? .044 + .04*seed.z : .007 + .012*seed.z;
+    vec3 ink = mix(vec3(.01,.16,.91), ice, .42 + .46*strand + .29*sin(phase));
+    ink = mix(ink, vec3(1.), (1.-smoothstep(.14,.26,t))*(.54 + .46*seed.z));
+    plot(p, size*(.82 + .4*light), ink, a*(.68 + .32*seed.z), code);
+  }
+
   float triangle(vec2 p) {
     return max(-p.y, abs(p.x)*.866025 + .5*p.y);
   }
@@ -168,6 +218,10 @@ const knesset = `
   void main() {
     int id = gl_VertexID;
     vec3 seed = random(float(id));
+    if (id >= ${buildingEnd}) {
+      current(id - ${buildingEnd}, seed);
+      return;
+    }
     vec3 navy = vec3(.01,.06,.46);
     vec3 blue = vec3(.01,.29,.97);
     vec3 stone = vec3(.69,.87,1.);
@@ -193,7 +247,7 @@ const knesset = `
       if (v < .68) ink = mix(blue, stone, .32 + .15*seed.x);
       if (edge < .045 && v < .57 && abs(v-.19) > .025) ink = navy;
       if (!side && center < 1.45 && v < .25) ink = navy;
-      if (!side && center < 2. && fract(center) < .37 && v < .68 && v > .06) {
+      if (!side && center > .1 && center < 2. && fract(center) < .37 && v < .68 && v > .06) {
         ink = abs(fract(center)-.2) < .08 ? stone : navy;
       }
       if (edge > .395) {
@@ -237,19 +291,21 @@ const knesset = `
       }
     }
 
-    p.xz = rotate(-.43 + .055*sin(.425*time) + .23*pointer.x) * p.xz;
-    p.yz = rotate(-.045 + .06*pointer.y) * p.yz;
-    p.xy /= 1. - .17*p.z;
-    p.xy = p.xy*.94 + vec2(.04,.025);
-    float drift = smoothstep(.98,1.79,-p.x)*seed.x*seed.x;
-    p.xy += drift*(vec2(-.59,.41*sin(5.*p.y+.85*time)) + seed.yz-.5);
-    float a = 1. - smoothstep(1.66,2.04,abs(p.x));
-    int code = drift > .22 && seed.y > .92 ? 1 + int(4.*seed.z) : 0;
-    plot(p.xy, code > 0 ? .035 : size*(.83+.32*seed.z+.57*drift), ink, a, code);
+    if (id < 48000) {
+      float r = distance(p, entrance);
+      float wave = pulse(r)*(1.-smoothstep(.35,1.30,r));
+      // Anchor the columns to the plinth and roof as the pulse passes.
+      float flex = wave*smoothstep(-.61,-.39,p.y)*(1.-smoothstep(.05,.23,p.y));
+      p.y += .023*flex;
+      p.x += .012*flex*sin(13.*r);
+      p.z += .048*flex;
+      ink = mix(ink, vec3(.17,.79,1.), .39*wave);
+    }
+    plot(project(p), size*(.83+.32*seed.z), ink, 1., 0);
   }`;
 
 export const scenes = {
   globe: { source: globe, span: 3.6, count: orbitEnd + 3 + 128, map: 'assets/land.webp' },
   orb: { source: orb, span: 3.48, count: coreEnd + 2100, additive: true },
-  knesset: { source: knesset, span: 4.1, count: 56000 + 128 + 72 * 50 },
+  knesset: { source: knesset, span: 4.1, count: buildingEnd + 4300 },
 };
