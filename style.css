@@ -147,7 +147,7 @@ details p { margin-block-end: 1.4em; font-size: 1.06rem; }
 .orb, .orb img { mix-blend-mode: screen; }
 .orb { background: radial-gradient(closest-side, #0542c9 1%, #012382 35%, transparent 76%); }
 .israel { background: radial-gradient(ellipse 44% 55% at 25% 54%, #e5efff, transparent), var(--bg); }
-.flag img { mix-blend-mode: multiply; }
+.knesset img { mix-blend-mode: multiply; }
 .policy { text-align: center; }
 
 .policy ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin-block-start: clamp(3rem, 5vw, 6rem); list-style: none; text-align: start; }
